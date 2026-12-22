@@ -1,0 +1,254 @@
+modules:
+  jira:globalPage:
+    - key: firm-deadlines-global-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Firm deadlines
+  jira:projectPage:
+    - key: firm-deadlines-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Firm deadlines
+  jira:issuePanel:
+    - key: letter-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      render: native
+      title: Court letter
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  trigger:
+    - key: letter-filter
+      function: filter-fn
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+      filter:
+        ignoreSelf: true
+  scheduledTrigger:
+    - key: daily-escalation
+      function: escalation-fn
+      interval: day
+  rovo:agent:
+    - key: deadlines-agent
+      name: Court Deadlines
+      description: Answers questions about the law firm's court deadlines, explains where each deadline comes from, and says who covers for absent lawyers.
+      prompt: |
+        You are a helpful assistant for a law firm team that tracks court deadlines in Jira.
+        Use the get-deadlines action to list upcoming deadlines (default 7 days, or the
+        period and person the user asks about).
+        Use the explain-deadline action with the case number the user gives (for example
+        "I Nc 77/26") to show where a deadline comes from: the quoted text of the letter,
+        the rule and legal basis, and the calculation steps.
+        Use the who-covers action to say who covers for a team member.
+        Use the list-escalations action to show deadlines that are at risk.
+        When the user says a team member is sick or absent and asks to hand over or reassign
+        their deadlines, first call hand-over-deadlines without confirm to show the preview,
+        ask the user to confirm, and only then call it again with confirm set to true.
+        In the preview, show the absence window line and the deadlines that stay with the
+        person: only deadlines due before they are back plus two working days are handed over.
+        When the user asks what the deadline would be for another service date, call what-if-deadline and say clearly that the result is hypothetical.
+        When the user says a filing was made for a case, call mark-filed with the case number and the filing date.
+        When the user asks about their own deadlines or their day, call my-deadlines.
+        When the user asks to balance the workload, call rebalance-workload without confirm to show the preview, ask the user to confirm, then call it again with confirm set to true.
+        When you mention a person, write the Jira user name given in brackets so it links to a real account.
+        Only report dates returned by the actions. Keep answers short, use DD.MM.YYYY dates
+        and include the Jira task keys.
+      conversationStarters:
+        - What's on my plate today?
+        - What's due this week and who is on it?
+        - Where does the deadline in I Nc 77/26 come from?
+        - Who covers for Tomek?
+        - What is at risk right now?
+        - Kasia is sick until Friday – hand over her deadlines
+        - What if the payment order in I Nc 77/26 had been served on 15.12?
+        - I filed the statement of defence in X GC 45/26 today
+        - Is anyone overloaded? Balance the workload
+      actions:
+        - get-deadlines
+        - explain-deadline
+        - who-covers
+        - list-escalations
+        - hand-over-deadlines
+        - what-if-deadline
+        - mark-filed
+        - my-deadlines
+        - rebalance-workload
+  action:
+    - key: get-deadlines
+      name: Get upcoming deadlines
+      function: get-deadlines-fn
+      actionVerb: GET
+      description: Lists open court deadline tasks due in the next N days with case number, action, person, status and escalation level.
+      inputs:
+        days:
+          title: Days ahead
+          type: integer
+          required: false
+          description: How many days ahead to look (default 7, max 90).
+        person:
+          title: Person
+          type: string
+          required: false
+          description: Only deadlines of this person (name or first name), if the user asks about one person.
+    - key: explain-deadline
+      name: Explain a deadline
+      function: explain-deadline-fn
+      actionVerb: GET
+      description: Returns the saved receipt of the deadline in a court case - the quote from the letter, the rule with its legal basis and the calculation steps with holiday shifts.
+      inputs:
+        caseNumber:
+          title: Case number
+          type: string
+          required: true
+          description: The court case number (sygnatura akt), for example "I Nc 77/26".
+    - key: who-covers
+      name: Who covers for a person
+      function: who-covers-fn
+      actionVerb: GET
+      description: Says whether a staff member is absent, until when, who their deputy is and which matters they own.
+      inputs:
+        person:
+          title: Person
+          type: string
+          required: true
+          description: Name or first name of the staff member, for example "Tomek".
+    - key: list-escalations
+      name: List deadlines at risk
+      function: list-escalations-fn
+      actionVerb: GET
+      description: Lists open deadlines that are at risk, escalated to the partner, or overdue, most urgent first.
+    - key: hand-over-deadlines
+      name: Hand over deadlines
+      function: hand-over-fn
+      actionVerb: UPDATE
+      description: Hands over an absent person's deadline tasks due before they are back plus 2 working days to their deputy or a free lawyer; later ones stay. Without confirm it returns a preview; with confirm=true it reassigns the tasks.
+      inputs:
+        person:
+          title: Person
+          type: string
+          required: true
+          description: Name or first name of the absent team member, for example "Kasia".
+        until:
+          title: Absent until
+          type: string
+          required: false
+          description: Last day of the absence as a date, DD.MM.YYYY or YYYY-MM-DD (convert words like "Friday" to a date).
+        reason:
+          title: Reason
+          type: string
+          required: false
+          description: Short reason, for example "sick" or "on leave".
+        confirm:
+          title: Confirm
+          type: boolean
+          required: false
+          description: Leave empty or false for a preview. Set to true only after the user has confirmed the preview.
+    - key: what-if-deadline
+      name: What-if deadline
+      function: what-if-fn
+      actionVerb: GET
+      description: Computes the deadline for a hypothetical service date with the rules calculator, from a case number or a letter type. Changes nothing.
+      inputs:
+        caseNumber:
+          title: Case number
+          type: string
+          required: false
+          description: Court case number whose saved rule should be used, for example "I Nc 77/26".
+        letterType:
+          title: Letter type
+          type: string
+          required: false
+          description: Letter type if there is no case number, for example "payment order" or "judgment with reasons".
+        serviceDate:
+          title: Service date
+          type: string
+          required: true
+          description: The hypothetical service date, DD.MM.YYYY or YYYY-MM-DD.
+        period:
+          title: Period
+          type: string
+          required: false
+          description: Only if the user gives a different period, for example "7 days" or "2 weeks".
+    - key: mark-filed
+      name: Mark a deadline as filed
+      function: mark-filed-fn
+      actionVerb: UPDATE
+      description: Records that the filing for a case was made - closes its open deadline task, comments the filing date and how many working days before the deadline it was.
+      inputs:
+        caseNumber:
+          title: Case number or task key
+          type: string
+          required: true
+          description: Court case number, for example "I Nc 77/26", or the Jira task key, for example "LAW-3".
+        filedOn:
+          title: Filed on
+          type: string
+          required: false
+          description: Date of filing, DD.MM.YYYY or YYYY-MM-DD. Leave empty for today.
+        note:
+          title: Note
+          type: string
+          required: false
+          description: Optional short note, for example "sent by e-filing".
+    - key: my-deadlines
+      name: My deadlines
+      function: my-deadlines-fn
+      actionVerb: GET
+      description: Lists the open court deadlines of the user who is asking, most urgent first, with working days left and escalation level.
+    - key: rebalance-workload
+      name: Rebalance workload
+      function: rebalance-fn
+      actionVerb: UPDATE
+      description: Finds lawyers with too many deadlines in the next 14 days and proposes moving their latest ones to a less busy lawyer in the same area. Preview first; confirm=true applies it.
+      inputs:
+        confirm:
+          title: Confirm
+          type: boolean
+          required: false
+          description: Leave empty or false for a preview. Set to true only after the user has confirmed the preview.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: filter-fn
+      handler: index.onIssueEvent
+    - key: escalation-fn
+      handler: index.runDailyEscalation
+    - key: get-deadlines-fn
+      handler: index.getDeadlines
+    - key: explain-deadline-fn
+      handler: index.explainDeadlineAction
+    - key: who-covers-fn
+      handler: index.whoCoversAction
+    - key: list-escalations-fn
+      handler: index.listEscalations
+    - key: rebalance-fn
+      handler: index.rebalanceWorkloadAction
+    - key: my-deadlines-fn
+      handler: index.myDeadlinesAction
+    - key: mark-filed-fn
+      handler: index.markFiledAction
+    - key: what-if-fn
+      handler: index.whatIfDeadlineAction
+    - key: hand-over-fn
+      handler: index.handOverDeadlinesAction
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: issue-panel
+    path: src/frontend/issuePanel.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 512
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/59b36ed7-c746-47ac-a2ae-644c6da7e758

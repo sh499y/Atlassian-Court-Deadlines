@@ -1,0 +1,117 @@
+[
+ {
+  "file": "01_client_forwards_payment_order.eml",
+  "from": "jan.przykladowy@example.com",
+  "subject": "Dostałem nakaz zapłaty – co dalej?",
+  "body": "Dzień dobry,\n\nw załączniku przesyłam nakaz zapłaty, który odebrałem 10 grudnia. Proszę o pilny kontakt.\n\nJan Przykładowy\n",
+  "attachments": [
+   "01_payment_order_summary.pdf"
+  ]
+ },
+ {
+  "file": "02_court_order_statement_of_defence.eml",
+  "from": "biuro.podawcze@so-przykladowo.example",
+  "subject": "Przesyłka sądowa – sygn. akt X GC 45/26",
+  "body": "W za\\u0142\\u0105czeniu przesy\\u0142amy zarz\\u0105dzenie w sprawie X GC 45/26.\n\nWiadomo\\u015b\\u0107 wygenerowana automatycznie.\n",
+  "attachments": [
+   "06_order_statement_of_defence.pdf"
+  ]
+ },
+ {
+  "file": "03_secretary_scan_no_service_date.eml",
+  "from": "sekretariat@kancelaria-testowa.example",
+  "subject": "Skan poczty z 16.12",
+  "body": "Skan dzisiejszej poczty papierowej. Na kopercie nie by\\u0142o daty dor\\u0119czenia.\n",
+  "attachments": [
+   "08_fee_summons_no_service_date.pdf"
+  ]
+ },
+ {
+  "file": "04_client_forwards_judgment_en.eml",
+  "from": "ewa.testowa@example.org",
+  "subject": "Judgment in my case I C 123/26",
+  "body": "Hello,\n\nplease find attached the judgment with reasons that was served on 8 December. Should we appeal?\n\nBest regards,\nEwa\n",
+  "attachments": [
+   "03_judgment_with_reasons.pdf"
+  ]
+ },
+ {
+  "file": "05_client_question_with_case_number.eml",
+  "from": "ewa.testowa@example.org",
+  "subject": "Kiedy kolejna rozprawa? I C 123/26",
+  "body": "Dzień dobry, czy wiadomo już, kiedy będzie kolejna rozprawa w mojej sprawie I C 123/26? Pozdrawiam, Ewa Testowa\n",
+  "attachments": []
+ },
+ {
+  "file": "06_client_meeting_request.eml",
+  "from": "adam.wzorcowy@example.com",
+  "subject": "Spotkanie w przyszłym tygodniu",
+  "body": "Dzień dobry, czy możemy się spotkać we wtorek o 10:00 w sprawie umowy najmu? Adam Wzorcowy\n",
+  "attachments": []
+ },
+ {
+  "file": "07_accountant_documents_request.eml",
+  "from": "biuro@bilans-testowy.example",
+  "subject": "Dokumenty za listopad",
+  "body": "Dzień dobry, prosimy o przesłanie faktur kosztowych za listopad do 5 stycznia. Pozdrawiamy, Biuro Rachunkowe\n",
+  "attachments": []
+ },
+ {
+  "file": "08_newsletter_legaltech.eml",
+  "from": "news@legaltech-weekly.example",
+  "subject": "LegalTech Weekly #48: 10 narzędzi AI dla kancelarii",
+  "body": "Najnowsze wydanie newslettera. Aby zrezygnowa\\u0107 z subskrypcji, kliknij tutaj.\n",
+  "attachments": []
+ },
+ {
+  "file": "09_electricity_invoice.eml",
+  "from": "e-faktura@energia-zmyslona.example",
+  "subject": "E-faktura FE/12/2026/00417",
+  "body": "W za\\u0142\\u0105czniku przesy\\u0142amy faktur\\u0119 za energi\\u0119 elektryczn\\u0105 za listopad 2026.\n",
+  "attachments": [
+   "invoice_FE_12_2026_00417.pdf"
+  ]
+ },
+ {
+  "file": "10_webinar_ad.eml",
+  "from": "promo@akademia-prawnika.example",
+  "subject": "Ostatnie miejsca! Webinar: e-Doręczenia w praktyce",
+  "body": "Zapisz si\\u0119 dzi\\u015b i odbierz 30% zni\\u017cki. Liczba miejsc ograniczona!\n",
+  "attachments": []
+ },
+ {
+  "file": "11_phishing_mailbox_full.eml",
+  "from": "admin@poczta-weryfikacja.example",
+  "subject": "Twoja skrzynka jest pełna – zweryfikuj konto",
+  "body": "Twoja skrzynka przekroczyła limit. Kliknij link i podaj hasło, aby uniknąć blokady.\n",
+  "attachments": []
+ },
+ {
+  "file": "12_lottery.eml",
+  "from": "wygrana@loteria-swiateczna.example",
+  "subject": "Gratulacje! Wygrałeś iPhone'a",
+  "body": "Aby odebra\\u0107 nagrod\\u0119, prze\\u015blij dane karty p\\u0142atniczej w ci\\u0105gu 24 godzin.\n",
+  "attachments": []
+ },
+ {
+  "file": "13_courier_notification.eml",
+  "from": "powiadomienia@kurier-testowy.example",
+  "subject": "Twoja paczka jest w drodze",
+  "body": "Przesy\\u0142ka nr 0042 dotrze jutro mi\\u0119dzy 9:00 a 13:00.\n",
+  "attachments": []
+ },
+ {
+  "file": "14_out_of_office.eml",
+  "from": "piotr@partner-firma.example",
+  "subject": "Automatyczna odpowiedź: Poza biurem",
+  "body": "Jestem poza biurem do 4 stycznia. W pilnych sprawach proszę dzwonić do sekretariatu.\n",
+  "attachments": []
+ },
+ {
+  "file": "15_conference_invitation_en.eml",
+  "from": "invite@legal-summit.example",
+  "subject": "You're invited: European Legal Innovation Summit 2027",
+  "body": "Early bird tickets end Friday. Register now and save 40%.\n",
+  "attachments": []
+ }
+]

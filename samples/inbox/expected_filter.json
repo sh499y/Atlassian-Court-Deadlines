@@ -1,0 +1,119 @@
+{
+  "mails": [
+    {
+      "file": "01_client_forwards_payment_order.eml",
+      "class": "court_letter",
+      "subject": "Dostałem nakaz zapłaty – co dalej?",
+      "attachments": [
+        "01_payment_order_summary.pdf"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "file": "02_court_order_statement_of_defence.eml",
+      "class": "court_letter",
+      "subject": "Przesyłka sądowa – sygn. akt X GC 45/26",
+      "attachments": [
+        "06_order_statement_of_defence.pdf"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "file": "03_secretary_scan_no_service_date.eml",
+      "class": "court_letter",
+      "subject": "Skan poczty z 16.12",
+      "attachments": [
+        "08_fee_summons_no_service_date.pdf"
+      ],
+      "expected_queue": "Agent review"
+    },
+    {
+      "file": "04_client_forwards_judgment_en.eml",
+      "class": "court_letter",
+      "subject": "Judgment in my case I C 123/26",
+      "attachments": [
+        "03_judgment_with_reasons.pdf"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "file": "05_client_question_with_case_number.eml",
+      "class": "correspondence",
+      "subject": "Kiedy kolejna rozprawa? I C 123/26",
+      "attachments": [],
+      "expected_queue": "correspondence (not a letter)"
+    },
+    {
+      "file": "06_client_meeting_request.eml",
+      "class": "correspondence",
+      "subject": "Spotkanie w przyszłym tygodniu",
+      "attachments": [],
+      "expected_queue": "correspondence (not a letter)"
+    },
+    {
+      "file": "07_accountant_documents_request.eml",
+      "class": "correspondence",
+      "subject": "Dokumenty za listopad",
+      "attachments": [],
+      "expected_queue": "correspondence (not a letter)"
+    },
+    {
+      "file": "08_newsletter_legaltech.eml",
+      "class": "spam",
+      "subject": "LegalTech Weekly #48: 10 narzędzi AI dla kancelarii",
+      "attachments": [],
+      "expected_queue": "Other / spam"
+    },
+    {
+      "file": "09_electricity_invoice.eml",
+      "class": "spam",
+      "subject": "E-faktura FE/12/2026/00417",
+      "attachments": [
+        "invoice_FE_12_2026_00417.pdf"
+      ],
+      "expected_queue": "Other / spam"
+    },
+    {
+      "file": "10_webinar_ad.eml",
+      "class": "spam",
+      "subject": "Ostatnie miejsca! Webinar: e-Doręczenia w praktyce",
+      "attachments": [],
+      "expected_queue": "Other / spam"
+    },
+    {
+      "file": "11_phishing_mailbox_full.eml",
+      "class": "spam",
+      "subject": "Twoja skrzynka jest pełna – zweryfikuj konto",
+      "attachments": [],
+      "expected_queue": "Other / spam"
+    },
+    {
+      "file": "12_lottery.eml",
+      "class": "spam",
+      "subject": "Gratulacje! Wygrałeś iPhone'a",
+      "attachments": [],
+      "expected_queue": "Other / spam"
+    },
+    {
+      "file": "13_courier_notification.eml",
+      "class": "spam",
+      "subject": "Twoja paczka jest w drodze",
+      "attachments": [],
+      "expected_queue": "Other / spam"
+    },
+    {
+      "file": "14_out_of_office.eml",
+      "class": "spam",
+      "subject": "Automatyczna odpowiedź: Poza biurem",
+      "attachments": [],
+      "expected_queue": "Other / spam"
+    },
+    {
+      "file": "15_conference_invitation_en.eml",
+      "class": "spam",
+      "subject": "You're invited: European Legal Innovation Summit 2027",
+      "attachments": [],
+      "expected_queue": "Other / spam"
+    }
+  ]
+}

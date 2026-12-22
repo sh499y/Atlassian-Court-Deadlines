@@ -1,0 +1,309 @@
+{
+  "generated_by": "samples/generate_court_letters.py",
+  "holidays_used": {
+    "2026-01-01": "New Year's Day",
+    "2026-01-06": "Epiphany",
+    "2026-04-05": "Easter Sunday",
+    "2026-04-06": "Easter Monday",
+    "2026-05-01": "Labour Day",
+    "2026-05-03": "Constitution Day",
+    "2026-05-24": "Pentecost",
+    "2026-06-04": "Corpus Christi",
+    "2026-08-15": "Assumption Day",
+    "2026-11-01": "All Saints' Day",
+    "2026-11-11": "Independence Day",
+    "2026-12-24": "Christmas Eve",
+    "2026-12-25": "Christmas Day",
+    "2026-12-26": "Second Day of Christmas",
+    "2027-01-01": "New Year's Day",
+    "2027-01-06": "Epiphany",
+    "2027-03-28": "Easter Sunday",
+    "2027-03-29": "Easter Monday",
+    "2027-05-01": "Labour Day",
+    "2027-05-03": "Constitution Day",
+    "2027-05-16": "Pentecost",
+    "2027-05-27": "Corpus Christi",
+    "2027-08-15": "Assumption Day",
+    "2027-11-01": "All Saints' Day",
+    "2027-11-11": "Independence Day",
+    "2027-12-24": "Christmas Eve",
+    "2027-12-25": "Christmas Day",
+    "2027-12-26": "Second Day of Christmas"
+  },
+  "letters": [
+    {
+      "id": "01_payment_order_summary",
+      "files": {
+        "pl": "pl/01_payment_order_summary.pdf",
+        "en": "en/01_payment_order_summary.pdf"
+      },
+      "letter_type": "payment_order_summary",
+      "case_number": "I Nc 77/26",
+      "court": {
+        "pl": "Sąd Rejonowy w Przykładowie, I Wydział Cywilny",
+        "en": "District Court in Exampleton, 1st Civil Division"
+      },
+      "service_date": "2026-12-10",
+      "service_quote": {
+        "pl": "DORĘCZONO 10.12.2026",
+        "en": "SERVED 10.12.2026"
+      },
+      "action": "statement of opposition (sprzeciw)",
+      "legal_basis": "art. 505 KPC",
+      "period": {
+        "amount": 2,
+        "unit": "weeks"
+      },
+      "period_quote": {
+        "pl": "w terminie dwóch tygodni od dnia doręczenia",
+        "en": "within two weeks from the date of service"
+      },
+      "deadline": "2026-12-28",
+      "steps": [
+        "2026-12-10 (Thu) + 2 weeks = 2026-12-24 (Thu)",
+        "2026-12-24 (Thu) is Christmas Eve -> next day",
+        "2026-12-25 (Fri) is Christmas Day -> next day",
+        "2026-12-26 (Sat) is Second Day of Christmas -> next day",
+        "2026-12-27 (Sun) is Sunday -> next day",
+        "deadline: 2026-12-28 (Mon)"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "id": "02_payment_order_writ",
+      "files": {
+        "pl": "pl/02_payment_order_writ.pdf",
+        "en": "en/02_payment_order_writ.pdf"
+      },
+      "letter_type": "payment_order_writ",
+      "case_number": "V GNc 310/26",
+      "court": {
+        "pl": "Sąd Rejonowy w Przykładowie, V Wydział Gospodarczy",
+        "en": "District Court in Exampleton, 5th Commercial Division"
+      },
+      "service_date": "2026-12-07",
+      "service_quote": {
+        "pl": "DORĘCZONO 07.12.2026",
+        "en": "SERVED 07.12.2026"
+      },
+      "action": "objections (zarzuty)",
+      "legal_basis": "art. 493 KPC",
+      "period": {
+        "amount": 2,
+        "unit": "weeks"
+      },
+      "period_quote": {
+        "pl": "w terminie dwóch tygodni od dnia doręczenia",
+        "en": "within two weeks from the date of service"
+      },
+      "deadline": "2026-12-21",
+      "steps": [
+        "2026-12-07 (Mon) + 2 weeks = 2026-12-21 (Mon)",
+        "deadline: 2026-12-21 (Mon)"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "id": "03_judgment_with_reasons",
+      "files": {
+        "pl": "pl/03_judgment_with_reasons.pdf",
+        "en": "en/03_judgment_with_reasons.pdf"
+      },
+      "letter_type": "judgment_with_reasons",
+      "case_number": "I C 123/26",
+      "court": {
+        "pl": "Sąd Rejonowy w Przykładowie, I Wydział Cywilny",
+        "en": "District Court in Exampleton, 1st Civil Division"
+      },
+      "service_date": "2026-12-08",
+      "service_quote": {
+        "pl": "DORĘCZONO 08.12.2026",
+        "en": "SERVED 08.12.2026"
+      },
+      "action": "appeal (apelacja)",
+      "legal_basis": "art. 369 KPC",
+      "period": {
+        "amount": 2,
+        "unit": "weeks"
+      },
+      "period_quote": {
+        "pl": "w terminie dwóch tygodni od dnia doręczenia",
+        "en": "within two weeks from the date of service"
+      },
+      "deadline": "2026-12-22",
+      "steps": [
+        "2026-12-08 (Tue) + 2 weeks = 2026-12-22 (Tue)",
+        "deadline: 2026-12-22 (Tue)"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "id": "04_decision_with_reasons",
+      "files": {
+        "pl": "pl/04_decision_with_reasons.pdf",
+        "en": "en/04_decision_with_reasons.pdf"
+      },
+      "letter_type": "decision_with_reasons",
+      "case_number": "II Ns 58/26",
+      "court": {
+        "pl": "Sąd Rejonowy w Przykładowie, II Wydział Cywilny",
+        "en": "District Court in Exampleton, 2nd Civil Division"
+      },
+      "service_date": "2026-12-15",
+      "service_quote": {
+        "pl": "DORĘCZONO 15.12.2026",
+        "en": "SERVED 15.12.2026"
+      },
+      "action": "complaint (zażalenie)",
+      "legal_basis": "art. 394 KPC",
+      "period": {
+        "amount": 1,
+        "unit": "weeks"
+      },
+      "period_quote": {
+        "pl": "w terminie tygodnia od dnia doręczenia",
+        "en": "within one week from the date of service"
+      },
+      "deadline": "2026-12-22",
+      "steps": [
+        "2026-12-15 (Tue) + 1 weeks = 2026-12-22 (Tue)",
+        "deadline: 2026-12-22 (Tue)"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "id": "05_summons_remedy_defects",
+      "files": {
+        "pl": "pl/05_summons_remedy_defects.pdf",
+        "en": "en/05_summons_remedy_defects.pdf"
+      },
+      "letter_type": "summons_remedy_defects",
+      "case_number": "I C 412/26",
+      "court": {
+        "pl": "Sąd Rejonowy w Przykładowie, I Wydział Cywilny",
+        "en": "District Court in Exampleton, 1st Civil Division"
+      },
+      "service_date": "2026-12-14",
+      "service_quote": {
+        "pl": "DORĘCZONO 14.12.2026",
+        "en": "SERVED 14.12.2026"
+      },
+      "action": "remedy formal defects",
+      "legal_basis": "art. 130 KPC",
+      "period": {
+        "amount": 7,
+        "unit": "days"
+      },
+      "period_quote": {
+        "pl": "w terminie 7 dni od dnia doręczenia",
+        "en": "within 7 days from the date of service"
+      },
+      "deadline": "2026-12-21",
+      "steps": [
+        "2026-12-14 (Mon) + 7 days = 2026-12-21 (Mon)",
+        "deadline: 2026-12-21 (Mon)"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "id": "06_order_statement_of_defence",
+      "files": {
+        "pl": "pl/06_order_statement_of_defence.pdf",
+        "en": "en/06_order_statement_of_defence.pdf"
+      },
+      "letter_type": "order_statement_of_defence",
+      "case_number": "X GC 45/26",
+      "court": {
+        "pl": "Sąd Okręgowy w Przykładowie, X Wydział Gospodarczy",
+        "en": "Regional Court in Exampleton, 10th Commercial Division"
+      },
+      "service_date": "2026-12-02",
+      "service_quote": {
+        "pl": "DORĘCZONO 02.12.2026",
+        "en": "SERVED 02.12.2026"
+      },
+      "action": "statement of defence",
+      "legal_basis": "art. 205(3) KPC",
+      "period": {
+        "amount": 21,
+        "unit": "days"
+      },
+      "period_quote": {
+        "pl": "w terminie 21 dni od dnia doręczenia",
+        "en": "within 21 days from the date of service"
+      },
+      "deadline": "2026-12-23",
+      "steps": [
+        "2026-12-02 (Wed) + 21 days = 2026-12-23 (Wed)",
+        "deadline: 2026-12-23 (Wed)"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "id": "07_judgment_new_year",
+      "files": {
+        "pl": "pl/07_judgment_new_year.pdf",
+        "en": "en/07_judgment_new_year.pdf"
+      },
+      "letter_type": "judgment_with_reasons",
+      "case_number": "I C 98/26",
+      "court": {
+        "pl": "Sąd Rejonowy w Przykładowie, I Wydział Cywilny",
+        "en": "District Court in Exampleton, 1st Civil Division"
+      },
+      "service_date": "2026-12-18",
+      "service_quote": {
+        "pl": "DORĘCZONO 18.12.2026",
+        "en": "SERVED 18.12.2026"
+      },
+      "action": "appeal (apelacja)",
+      "legal_basis": "art. 369 KPC",
+      "period": {
+        "amount": 2,
+        "unit": "weeks"
+      },
+      "period_quote": {
+        "pl": "w terminie dwóch tygodni od dnia doręczenia",
+        "en": "within two weeks from the date of service"
+      },
+      "deadline": "2027-01-04",
+      "steps": [
+        "2026-12-18 (Fri) + 2 weeks = 2027-01-01 (Fri)",
+        "2027-01-01 (Fri) is New Year's Day -> next day",
+        "2027-01-02 (Sat) is Saturday -> next day",
+        "2027-01-03 (Sun) is Sunday -> next day",
+        "deadline: 2027-01-04 (Mon)"
+      ],
+      "expected_queue": "Deadlines to confirm"
+    },
+    {
+      "id": "08_fee_summons_no_service_date",
+      "files": {
+        "pl": "pl/08_fee_summons_no_service_date.pdf",
+        "en": "en/08_fee_summons_no_service_date.pdf"
+      },
+      "letter_type": "summons_pay_court_fee",
+      "case_number": "I C 300/26",
+      "court": {
+        "pl": "Sąd Rejonowy w Przykładowie, I Wydział Cywilny",
+        "en": "District Court in Exampleton, 1st Civil Division"
+      },
+      "service_date": null,
+      "service_quote": null,
+      "action": "pay the court fee",
+      "legal_basis": "art. 130 KPC",
+      "period": {
+        "amount": 7,
+        "unit": "days"
+      },
+      "period_quote": {
+        "pl": "w terminie 7 dni od dnia doręczenia",
+        "en": "within 7 days from the date of service"
+      },
+      "deadline": null,
+      "steps": [],
+      "expected_queue": "Agent review",
+      "note": "No service date in the letter: the app must ask, not guess."
+    }
+  ]
+}
